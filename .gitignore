@@ -1,0 +1,19 @@
+# Vercel CLI link (contains project + org ids — not needed in the repo)
+.vercel
+
+# OS cruft
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs and local tooling
+node_modules/
+npm-debug.log*
+*.log
+lighthouse-report.*

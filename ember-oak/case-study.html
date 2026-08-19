@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="How the Ember &amp; Oak landing page was designed and built — a front-end case study with measured Lighthouse, contrast and touch-target results from the deployed site." />
+  <meta name="theme-color" content="#2B1608" />
+  <title>Case study — Ember &amp; Oak Landing Page</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2392400E'/%3E%3Cpath d='M8 12h13v6a6.5 6.5 0 0 1-6.5 6.5A6.5 6.5 0 0 1 8 18v-6Z' fill='none' stroke='%23FFFBEB' stroke-width='2'/%3E%3Cpath d='M21 14h2.2a2.8 2.8 0 0 1 0 5.6H21' fill='none' stroke='%23FFFBEB' stroke-width='2'/%3E%3C/svg%3E" />
+
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/cabin-var.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/calistoga.woff2" crossorigin />
+
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/case-study.css" />
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <div class="cs-bar">
+    <div class="container cs-bar__inner">
+      <a class="cs-back" href="/ember-oak">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path d="M19 12H5M11 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Ember <span aria-hidden="true">&amp;</span> Oak
+      </a>
+      <span class="cs-bar__live">Case study</span>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <header class="cs-head">
+      <div class="container">
+        <p class="cs-kicker">Front-end case study</p>
+        <h1 class="cs-title">Building a coffee shop landing page</h1>
+        <p class="cs-standfirst">
+          A responsive landing page for a neighbourhood coffee bar, hand-written
+          in three files — and what a proper audit found in it after I'd already
+          called it finished.
+        </p>
+
+        <dl class="cs-facts">
+          <div><dt>Role</dt><dd>Frontend Web Developer<br />Design &amp; build</dd></div>
+          <div><dt>Stack</dt><dd>HTML5 · CSS3<br />Vanilla JavaScript</dd></div>
+          <div><dt>Dependencies</dt><dd>None<br />No build step</dd></div>
+          <div><dt>Live</dt><dd><a href="/ember-oak">View the site</a><br />Deployed on Vercel</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="cs-section cs-section--dark" aria-labelledby="results-title">
+      <div class="container">
+        <p class="cs-kicker">Measured results</p>
+        <h2 class="cs-h2" id="results-title">Lighthouse on the deployed site</h2>
+
+        <div class="cs-metrics">
+          <div class="cs-metric">
+            <p class="cs-metric__name">Performance</p>
+            <p class="cs-metric__row">
+              <span class="cs-metric__before">90</span>
+              <span class="cs-metric__arrow" aria-hidden="true">&rarr;</span>
+              <span class="cs-metric__after cs-metric__after--good">97</span>
+            </p>
+            <p class="cs-metric__sub">Median of 5 · range 93–99</p>
+          </div>
+          <div class="cs-metric">
+            <p class="cs-metric__name">Accessibility</p>
+            <p class="cs-metric__row"><span class="cs-metric__after">100</span></p>
+            <p class="cs-metric__sub">All 5 runs</p>
+          </div>
+          <div class="cs-metric">
+            <p class="cs-metric__name">Best practices</p>
+            <p class="cs-metric__row"><span class="cs-metric__after">100</span></p>
+            <p class="cs-metric__sub">All 5 runs</p>
+          </div>
+          <div class="cs-metric">
+            <p class="cs-metric__name">SEO</p>
+            <p class="cs-metric__row"><span class="cs-metric__after">100</span></p>
+            <p class="cs-metric__sub">All 5 runs</p>
+          </div>
+          <div class="cs-metric">
+            <p class="cs-metric__name">First contentful paint</p>
+            <p class="cs-metric__row">
+              <span class="cs-metric__before">2.8s</span>
+              <span class="cs-metric__arrow" aria-hidden="true">&rarr;</span>
+              <span class="cs-metric__after cs-metric__after--good">1.4s</span>
+            </p>
+          </div>
+          <div class="cs-metric">
+            <p class="cs-metric__name">Largest contentful paint</p>
+            <p class="cs-metric__row"><span class="cs-metric__after">1.9s</span></p>
+          </div>
+          <div class="cs-metric">
+            <p class="cs-metric__name">Cumulative layout shift</p>
+            <p class="cs-metric__row"><span class="cs-metric__after">0.000</span></p>
+          </div>
+          <div class="cs-metric">
+            <p class="cs-metric__name">Origins contacted</p>
+            <p class="cs-metric__row">
+              <span class="cs-metric__before">3</span>
+              <span class="cs-metric__arrow" aria-hidden="true">&rarr;</span>
+              <span class="cs-metric__after cs-metric__after--good">1</span>
+            </p>
+            <p class="cs-metric__sub">Fonts self-hosted</p>
+          </div>
+        </div>
+
+        <p class="cs-note">
+          Mobile, throttled, run against the live URL — not localhost. Contrast
+          measured across 19 foreground/background pairs: 4.84:1 – 14.2:1. All
+          interactive targets ≥ 44×44px at 375 / 768 / 1024 / 1440.
+        </p>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="overview-title">
+      <div class="container cs-measure">
+        <p class="cs-kicker">Overview</p>
+        <h2 class="cs-h2" id="overview-title">The ten-second problem</h2>
+        <div class="cs-stack">
+          <p>
+            Most small cafés have the same problem online. Someone is standing on
+            the pavement with a phone and bad signal, and they want to know three
+            things: what's on the menu, where the shop is, and whether it's open.
+            Everything else on the site is in their way.
+          </p>
+          <p>
+            Ember &amp; Oak is built around answering those three questions fast.
+            It's a 21-item menu board, a live opening-hours system and a validated
+            booking form, delivered in three hand-written files with no framework,
+            no build step and no third-party requests at all — every font is
+            self-hosted and every illustration is inline SVG, so the deployed page
+            talks to exactly one origin.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--warm" aria-labelledby="role-title">
+      <div class="container">
+        <p class="cs-kicker">Role</p>
+        <h2 class="cs-h2" id="role-title">What I owned</h2>
+        <div class="cs-cols">
+          <div>
+            <h3 class="cs-subhead">UI / UX design</h3>
+            <ul class="cs-list">
+              <li>Built the <strong>design system first</strong> — colour, spacing, type, radius, shadow and z-index tokens in one <code>:root</code> block, so no component below that layer holds a raw hex value.</li>
+              <li>Set the page's <strong>tonal rhythm</strong> deliberately, alternating cream and espresso bands so no two adjacent sections read the same.</li>
+              <li>Designed <strong>mobile-first</strong>, drawing the 375px layout before the desktop one so the small screen got the deliberate design rather than the leftovers.</li>
+              <li>Chose a display face for warmth, a humanist sans for reading, and a monospace purely for numerals, so <strong>prices and hours never reflow</strong> between rows.</li>
+              <li>Wrote all the copy. Menu descriptions and error messages are design material, not filler.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="cs-subhead">Frontend development</h3>
+            <ul class="cs-list">
+              <li>Hand-wrote all markup with <strong>semantic landmarks</strong> and a heading order that runs h1 to h3 with no skipped levels.</li>
+              <li>Built every layout with <strong>CSS Grid and Flexbox</strong>, driven by custom properties.</li>
+              <li>Wrote the interactivity as <strong>eight self-contained vanilla JS modules</strong>, each exiting quietly if its markup isn't present.</li>
+              <li>Drew <strong>every illustration as inline SVG</strong> — the latte, the roaster, the street map, all icons.</li>
+              <li>Audited the build with <strong>Lighthouse plus scripted contrast and touch-target checks</strong> at four widths.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="features-title">
+      <div class="container cs-measure">
+        <p class="cs-kicker">Key features</p>
+        <h2 class="cs-h2" id="features-title">What's on the page</h2>
+        <div class="cs-entries">
+          <article>
+            <h3 class="cs-h3">Navigation</h3>
+            <p>
+              Sticky, with a reading-progress bar and a scroll-spy that marks the
+              current section both visually and with <code>aria-current</code>. On
+              mobile it collapses to a toggle that manages
+              <code>aria-expanded</code>, locks background scroll, and closes on
+              link tap, Escape, scrim tap or resize past the breakpoint —
+              returning focus to the button that opened it.
+            </p>
+          </article>
+          <article>
+            <h3 class="cs-h3">Hero</h3>
+            <p>
+              One value proposition, one primary call to action, and an
+              open/closed badge computed from the real time rather than
+              hard-coded. The focal point is a top-down latte with rosetta art,
+              drawn in SVG.
+            </p>
+          </article>
+          <article>
+            <h3 class="cs-h3">Menu board</h3>
+            <p>
+              21 items across four categories, set with classic dotted leader
+              lines — name, dots, price — because that is how cafés actually print
+              menus. A featured single-origin card carries origin, altitude,
+              tasting notes and the price paid against market rate. Category
+              filters use <code>aria-pressed</code> and announce their result
+              through a polite live region, so the change isn't silent for
+              screen-reader users.
+            </p>
+          </article>
+          <article>
+            <h3 class="cs-h3">Visit</h3>
+            <p>
+              Address and phone marked up as tappable links, an SVG street map
+              with a descriptive image label, and an hours table where today's row
+              is marked automatically from the same data that drives the hero
+              badge.
+            </p>
+          </article>
+          <article>
+            <h3 class="cs-h3">Booking form</h3>
+            <p>
+              Visible labels, helper text, validation on blur rather than on
+              keystroke, focus sent to the first invalid field on submit, and a
+              real loading-to-success cycle.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--warm" aria-labelledby="system-title">
+      <div class="container">
+        <p class="cs-kicker">Design system</p>
+        <h2 class="cs-h2" id="system-title">Tokens, not decisions repeated</h2>
+        <div class="cs-specimen">
+          <div class="cs-card">
+            <h3 class="cs-subhead">Palette</h3>
+            <p>Warm brown and espresso on cream, with gold reserved for accents on the dark bands.</p>
+            <div class="cs-swatches">
+              <div class="cs-swatch">
+                <span class="cs-swatch__chip" style="background:#92400E"></span>
+                <span><span class="cs-swatch__hex">#92400E</span><br /><span class="cs-swatch__role">primary</span></span>
+              </div>
+              <div class="cs-swatch">
+                <span class="cs-swatch__chip" style="background:#2B1608"></span>
+                <span><span class="cs-swatch__hex">#2B1608</span><br /><span class="cs-swatch__role">espresso — dark bands</span></span>
+              </div>
+              <div class="cs-swatch">
+                <span class="cs-swatch__chip" style="background:#FFFBEB"></span>
+                <span><span class="cs-swatch__hex">#FFFBEB</span><br /><span class="cs-swatch__role">cream — page ground</span></span>
+              </div>
+              <div class="cs-swatch">
+                <span class="cs-swatch__chip" style="background:#C9863A"></span>
+                <span><span class="cs-swatch__hex">#C9863A</span><br /><span class="cs-swatch__role">gold — accent on dark</span></span>
+              </div>
+              <div class="cs-swatch">
+                <span class="cs-swatch__chip" style="background:#451A03"></span>
+                <span><span class="cs-swatch__hex">#451A03</span><br /><span class="cs-swatch__role">foreground — 14.2:1 on cream</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cs-card">
+            <h3 class="cs-subhead">Typefaces</h3>
+            <p>All three self-hosted, latin subset, variable where available.</p>
+            <div class="cs-faces">
+              <div class="cs-face">
+                <p class="cs-face__sample cs-face__sample--display">Slow coffee</p>
+                <p class="cs-face__meta">Calistoga — display</p>
+              </div>
+              <div class="cs-face">
+                <p class="cs-face__sample cs-face__sample--body">Roasted on site since 2016</p>
+                <p class="cs-face__meta">Cabin — body</p>
+              </div>
+              <div class="cs-face">
+                <p class="cs-face__sample cs-face__sample--mono">3.20 · 4.60 · 6:30</p>
+                <p class="cs-face__meta">JetBrains Mono — numerals, tabular figures</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="tech-title">
+      <div class="container cs-measure">
+        <p class="cs-kicker">Technical implementation</p>
+        <h2 class="cs-h2" id="tech-title">How it's built</h2>
+        <div class="cs-entries">
+          <article>
+            <h3 class="cs-h3">Responsive layout</h3>
+            <p>
+              Mobile-first: base styles target small screens and
+              <code>min-width</code> queries enhance upward. Grid handles
+              two-dimensional structure, Flexbox handles rows. Sizing uses
+              <code>rem</code>, <code>%</code> and <code>clamp()</code> so the
+              layout scales continuously instead of snapping between fixed states.
+              <code>dvh</code> drives full-height regions so the mobile Safari
+              address bar can't clip them.
+            </p>
+          </article>
+          <article>
+            <h3 class="cs-h3">Performance</h3>
+            <p>
+              Fonts are self-hosted, latin subset only, and Cabin and JetBrains
+              Mono are variable fonts so one file each covers every weight the
+              design uses. They're preloaded from the head, because
+              <code>@font-face</code> lives inside the stylesheet and the browser
+              would otherwise not discover them until that file had parsed. Nav
+              elevation, progress bar and the mobile order bar share a single
+              rAF-throttled passive scroll listener rather than three competing
+              handlers, and <code>IntersectionObserver</code> drives reveals and
+              scroll-spy instead of scroll maths.
+            </p>
+          </article>
+          <article>
+            <h3 class="cs-h3">Accessibility</h3>
+            <p>
+              Contrast was measured rather than assumed. Focus rings switch to
+              gold on the dark bands, where the brown ring would disappear. Form
+              errors sit below their field, use <code>role="alert"</code>, and
+              pair colour with a warning glyph so meaning never rides on colour
+              alone. <code>prefers-reduced-motion</code> disables every animation
+              on the page.
+            </p>
+          </article>
+          <article>
+            <h3 class="cs-h3">Hosting</h3>
+            <p>
+              Deployed to Vercel with a small <code>vercel.json</code> that sets
+              cache headers per asset class: fonts get a one-year immutable cache,
+              CSS and JS get an hour with <code>stale-while-revalidate</code>, and
+              the document is always revalidated. The CSS and JS deliberately do
+              <em>not</em> get a long cache — their filenames aren't
+              content-hashed, so a year-long cache would mean edits never reaching
+              returning visitors. That costs a point in Lighthouse's cache audit
+              and is still the right call.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section cs-section--warm" aria-labelledby="challenges-title">
+      <div class="container cs-measure">
+        <p class="cs-kicker">Challenges</p>
+        <h2 class="cs-h2" id="challenges-title">What the audit caught that reading the code didn't</h2>
+
+        <div class="cs-challenges">
+          <article class="cs-challenge">
+            <h3 class="cs-h3">My perfect local score was an artifact of measuring on localhost</h3>
+            <p>
+              Performance started at 91. The render-blocking audit showed the
+              Google Fonts stylesheet holding up first paint, so I switched to
+              <code>preload</code> plus a <code>media="print"</code> onload swap.
+              FCP went 2.8s to 1.5s and Performance hit 100. I wrote that 100 into
+              this case study.
+            </p>
+            <p>
+              Then I deployed, ran Lighthouse against the live URL, and got 98 —
+              so I nearly reported that too. Four more runs gave 89, 90, 91. The
+              real median was about 90, and FCP was back at 2.8s. Localhost had
+              been flattering the result: with no DNS, no TLS and no real latency,
+              the cost of reaching two extra origins was invisible. On a throttled
+              mobile connection it was the dominant cost — 92 KiB of fonts fetched
+              as a serial chain of document, then Google's CSS, then three files
+              from a second font host.
+            </p>
+            <p>
+              The fix was to stop using a third party for fonts at all. Production
+              median went from 90 to 97, FCP to a consistent 1.4s and CLS to a
+              flat 0.000. Two habits came out of it: measure the deployed URL, and
+              take a median rather than trusting the first run.
+            </p>
+          </article>
+
+          <article class="cs-challenge">
+            <h3 class="cs-h3">A missing favicon was costing a whole category</h3>
+            <p>
+              Best Practices was capped at 96 by one 404 in the console — the
+              browser requesting a <code>favicon.ico</code> that didn't exist. An
+              inline SVG data URI fixed it. A one-line problem no amount of code
+              review would have surfaced.
+            </p>
+          </article>
+
+          <article class="cs-challenge">
+            <h3 class="cs-h3">My hero headline only worked at the width I designed it at</h3>
+            <p>
+              I'd placed a manual <code>&lt;br&gt;</code> to control the line
+              break. It produced a clean two-line headline at 375px and a broken
+              three-line one at both 1024px and 1440px. Replacing it with
+              <code>text-wrap: balance</code> and a retuned <code>clamp()</code>
+              made it correct at every width — a hard break encodes one viewport's
+              assumption into the markup.
+            </p>
+          </article>
+
+          <article class="cs-challenge">
+            <h3 class="cs-h3">The links I'd have called "tappable on mobile" weren't</h3>
+            <p>
+              A scripted touch-target audit found the address link at 38px, the
+              phone link at 38px and the brand link at 36px — all under the 44px
+              minimum, and all elements I would otherwise have described in this
+              case study as mobile-friendly without checking.
+            </p>
+          </article>
+
+          <article class="cs-challenge">
+            <h3 class="cs-h3">The first version looked plain, and the reason was structural</h3>
+            <p>
+              My initial build was clean, accessible and fast — and visually flat.
+              The diagnosis was that it ran as one continuous cream page with no
+              tonal contrast and no focal point. The fix wasn't more decoration but
+              structure: alternating light and dark bands, a real focal
+              illustration, and editorial devices that give the eye somewhere to
+              land. Polish is a layout problem before it is a decoration problem.
+            </p>
+          </article>
+
+          <article class="cs-challenge">
+            <h3 class="cs-h3">The latte art took three attempts</h3>
+            <p>
+              My first SVG rosetta had 13px-thick leaves because the Bézier
+              control points sat too close together. The second over-corrected
+              into a solid cone. What worked was inverting the problem — a solid
+              white body with thin brown separator strokes, which is how real
+              latte art actually reads.
+            </p>
+          </article>
+        </div>
+
+        <div class="cs-table-wrap">
+          <table class="cs-table">
+            <caption class="sr-only">Defects found during audit, their symptoms and fixes.</caption>
+            <thead>
+              <tr><th scope="col">Defect</th><th scope="col">Symptom</th><th scope="col">Fix</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Third-party fonts</td><td>92 KiB over 2 extra origins, FCP 2.8s in production</td><td>Self-hosted latin-subset variable woff2</td></tr>
+              <tr><td>Missing favicon</td><td>404 in console, Best Practices 96</td><td>Inline SVG data URI</td></tr>
+              <tr><td>Label mismatch</td><td>aria-label didn't contain visible text</td><td>Dropped the redundant label</td></tr>
+              <tr><td>Hero headline</td><td>Three lines at 1024 and 1440</td><td>text-wrap: balance + retuned clamp()</td></tr>
+              <tr><td>Touch targets</td><td>Brand 36px, address and phone 38px</td><td>min-height 44px, inline-flex</td></tr>
+              <tr><td>Footer band</td><td>Cream strip below the dark footer</td><td>Moved reserve padding inside .footer</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" aria-labelledby="outcomes-title">
+      <div class="container cs-measure">
+        <p class="cs-kicker">Outcomes</p>
+        <h2 class="cs-h2" id="outcomes-title">What I took from it</h2>
+        <ul class="cs-list">
+          <li><strong>Measure on production, and take a median.</strong> One run on localhost said 100. The deployed median was 90. Trusting either single number would have put a claim in my portfolio that anyone could disprove in fifteen seconds.</li>
+          <li><strong>A third-party dependency is a performance decision.</strong> Google Fonts cost two extra origins and a serial request chain. Self-hosting the same typefaces was worth seven Lighthouse points and 1.4 seconds of first paint.</li>
+          <li><strong>Audit accessibility, don't assert it.</strong> The touch-target and contrast checks each caught real failures in elements I would otherwise have described as compliant.</li>
+          <li><strong>Visual flatness is usually a structure problem.</strong> Tonal rhythm and a focal point did more than any amount of shadow or gradient would have.</li>
+          <li><strong>Tokens pay for themselves immediately.</strong> Committing to custom properties for colour and spacing early turned late design changes from refactors into single-line edits.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="cs-colophon">
+      <div class="container">
+        <p>
+          Ember &amp; Oak is a fictional café and this is a self-directed
+          portfolio piece, so there are no user or business metrics to report. The
+          Lighthouse, contrast and touch-target figures above are measured. The
+          booking form is front-end only.
+        </p>
+        <div class="cs-cta">
+          <a class="btn btn--primary" href="/ember-oak">View the live site</a>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>
