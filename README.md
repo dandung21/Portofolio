@@ -74,6 +74,11 @@ Then open `http://localhost:5178`. Nothing needs a build step.
 
 ## Deploy
 
+Pushing to `main` deploys to production automatically — the Vercel project is
+connected to this repository. Pull requests get their own preview URL.
+
+To deploy by hand instead (bypasses Git):
+
 ```bash
 npx vercel --prod
 ```
